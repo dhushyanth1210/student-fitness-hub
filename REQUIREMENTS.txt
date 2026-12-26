@@ -1,0 +1,35 @@
+STUDENT FITNESS HUB - SYSTEM REQUIREMENTS
+==================================================
+
+Target OS:
+- Windows 10 (64-bit) or Windows 11 (64-bit)
+
+Required Runtime Software:
+- PHP 8.1, 8.2, 8.3, or 8.4 (CLI or standard Windows binary)
+  * Notes on Portable PHP:
+    The official distribution ZIP does not bundle the 200 MB raw PHP runtime inside it to keep download size light and avoid redistributing vendor-specific DLL binaries.
+    However, RUN.ps1 is preconfigured to support a local portable PHP folder out-of-the-box:
+    Simply download official Windows PHP (e.g., PHP 8.4 VS17 x64 Non-Thread Safe or Thread Safe from https://windows.php.net/download/) and extract it into a folder named "php" inside the project root (such that "php\php.exe" exists). RUN.ps1 will detect and use it immediately without requiring system installation.
+
+PowerShell:
+- Windows PowerShell 5.1 or PowerShell Core 7+ (Standard on Windows 10/11)
+
+Web Browser:
+- Google Chrome 90+ (Recommended)
+- Microsoft Edge 90+
+- Mozilla Firefox 88+
+- Brave / Opera or any modern Chromium-based browser
+
+Network / Internet Access:
+- Local website (19 sections, 63 exercises, 33 foods, planners, trackers, timers) runs 100% offline.
+- Internet connection is required ONLY for:
+  1. Google Web Fonts (Plus Jakarta Sans, Space Grotesk, Orbitron)
+  2. Chart.js CDN (for dashboard 14-day consistency activity graph)
+  3. Original Live J.A.R.V.I.S. Cloud Uplink (https://mindful-sidekick.lovable.app/)
+
+Not Required:
+- Antigravity / Google Agent tools: NOT required
+- Node.js / npm: NOT required
+- Python: NOT required
+- Apache / MySQL / XAMPP control panel: NOT required (PHP's built-in CLI server is used)
+- Git: NOT required

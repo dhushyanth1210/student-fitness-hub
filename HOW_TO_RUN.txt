@@ -1,0 +1,67 @@
+HOW TO RUN STUDENT FITNESS HUB (ON ANY WINDOWS LAPTOP)
+======================================================
+
+Welcome to Student Fitness Hub! Follow these simple steps to run the platform on your computer.
+
+------------------------------------------------------
+PREREQUISITES (Check before starting)
+------------------------------------------------------
+The platform requires PHP (version 8.0, 8.1, 8.2, 8.3, or 8.4) to power the built-in development web server.
+
+How to check if you already have PHP:
+1. Open PowerShell or Command Prompt.
+2. Type: php -v and press Enter.
+3. If it prints "PHP 8.x...", you are ready!
+
+------------------------------------------------------
+EASIEST ZERO-INSTALL METHOD (PORTABLE PHP)
+------------------------------------------------------
+If you do NOT have PHP installed on your laptop, you DO NOT need to run full installers or XAMPP:
+1. Download official Windows PHP zip:
+   https://windows.php.net/download/
+   (Select the latest "VS17 x64 Non-Thread Safe" or "Thread Safe" Zip)
+2. Extract the downloaded zip files directly into a folder named "php" inside this Student Fitness Hub folder.
+   (Your folder should look like: Student-Fitness-Hub-Final\php\php.exe)
+3. Done! The launcher script (RUN.ps1) will automatically detect and use it.
+
+------------------------------------------------------
+ALTERNATIVE: RUN VIA XAMPP / SYSTEM PHP
+------------------------------------------------------
+If you have XAMPP installed at C:\xampp, or PHP at C:\php, RUN.ps1 will automatically find it.
+
+------------------------------------------------------
+HOW TO START THE APPLICATION
+------------------------------------------------------
+METHOD 1 (Recommended):
+1. Right-click on RUN.ps1
+2. Select "Run with PowerShell"
+3. The script will automatically:
+   - Find an available port (starts at 8080)
+   - Launch the PHP server in the background
+   - Automatically open your default web browser to the application
+
+METHOD 2 (From PowerShell Terminal):
+1. Open PowerShell in this folder:
+   cd "path\to\Student-Fitness-Hub-Final"
+2. Run:
+   .\RUN.ps1
+
+METHOD 3 (Direct PHP Command):
+If you prefer standard command line:
+   php -S 127.0.0.1:8080
+Then open your browser to:
+   http://127.0.0.1:8080
+
+------------------------------------------------------
+HOW TO STOP THE SERVER
+------------------------------------------------------
+- Simply press Ctrl+C in the PowerShell window, OR
+- Close the minimized PHP console window.
+
+------------------------------------------------------
+J.A.R.V.I.S. AI ASSISTANT USAGE
+------------------------------------------------------
+- Click the glowing holographic Arc Reactor launcher orb at the bottom-right corner of the screen.
+- JARVIS will connect to its live cloud core.
+- You can maximize the window, reload with the retry button, or open in a dedicated browser tab at any time using the header controls.
+- Note: J.A.R.V.I.S. requires an active internet connection to interact with the Lovable AI cloud backend.

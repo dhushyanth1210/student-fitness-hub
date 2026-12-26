@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Fitness Hub — Train Smart, Eat Healthy, Stay Consistent</title>
+<meta name="description" content="A multi-page fitness and Indian nutrition platform for college students: 63 exercises, 33 foods, workout planner, diet planner and progress tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+
+
+
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="jarvis-embed/jarvis-embed.css">
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <div class="logo" onclick="go('home')" role="button" tabindex="0" aria-label="Student Fitness Hub home"><img class="brand-mark" src="assets/images/brand_logo.png" alt="Student Fitness Hub symbol"><span class="brand-name">Student Fitness Hub</span></div>
+  <button type="button" class="burger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Open menu">☰ Menu</button>
+  <nav class="menu" id="menu"></nav>
+ </div>
+</header>
+
+<main id="app">
+
+<!-- HOME -->
+<div class="page" id="page-home">
+ <div class="hero">
+  <img class="bg" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80" alt="Student training with dumbbells in a gym" onerror="this.style.display='none'">
+  <div class="wrap">
+   <div class="eyebrow">Collegiate Wellness Platform</div>
+   <h1>Train smarter. <em>Eat Indian.</em> Stay consistent.</h1>
+   <p>63 guided exercises, weekly planners, budget-friendly Indian meal plans and a progress tracker — all in one place, made for hostel rooms and campus gyms alike.</p>
+   <div class="row">
+    <button class="btn btn-p" onclick="go('register')">Start free →</button>
+    <button class="btn btn-o" onclick="go('exercises')">Browse exercises</button>
+   </div>
+   <div class="stats"><div><b id="st-ex">63</b><span>Exercises</span></div><div><b id="st-food">33</b><span>Ingredient foods</span></div><div><b>7</b><span>Diet plan styles</span></div><div><b>₹0</b><span>Cost to join</span></div></div>
+  </div>
+ </div>
+ <section><div class="wrap">
+  <div class="eyebrow">Workout categories</div><h2 class="sec">Pick how you want to move</h2><p class="sub">Each category has its own guide, exercises and sample week.</p>
+  <div class="grid g4" id="home-cats"></div>
+ </div></section>
+ <section style="background:var(--bg2)"><div class="wrap split">
+  <div>
+   <div class="eyebrow">Indian diet planner</div>
+   <h2 class="sec">Whole grains, pulses, vegetables, fruits and protein — real food that fits your budget</h2>
+   <p class="sub">Choose vegetarian, egg-inclusive or non-vegetarian options, then build a flexible day of meals based on familiar foods and ICMR–NIN guidance. Swap meals, save favourites and print your week.</p>
+   <div class="row"><button class="btn btn-p" onclick="go('diet')">Open diet planner</button><button class="btn btn-o" onclick="go('foods')">Food library</button></div>
+  </div>
+  <div class="rounded-img"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200&q=85" alt="Fresh vegetables and healthy food ingredients" onerror="fb(this,'Fresh food ingredients')"></div>
+ </div></section>
+ <section><div class="wrap">
+  <div class="grid g3">
+   <div class="card hov"><h3>📅 Weekly planner</h3><p>Drag exercises into days, set sets & reps, include rest days, and tick sessions off as you finish.</p></div>
+   <div class="card hov"><h3>📈 Progress tracker</h3><p>Log minutes, notes and optional measurements. Charts show your consistency — no shaming, just trends.</p></div>
+   <div class="card hov"><h3>🛡️ Safety first</h3><p>Every exercise has steps, breathing cues, common mistakes and safety tips. Stop if anything hurts.</p></div>
+  </div>
+ </div></section>
+</div>
+
+<!-- REGISTER -->
+<div class="page" id="page-register"><div class="wrap">
+ <div class="card form">
+  <div class="eyebrow">Create account</div><h2>Join Student Fitness Hub</h2>
+  <p style="color:var(--muted);font-size:.9rem;margin-top:6px">Your data is saved in this browser.</p>
+  <form id="regForm" novalidate>
+   <label>Full name</label><input id="rName" placeholder="Priya Sharma"><div class="err" id="eName"></div>
+   <label>Email</label><input id="rEmail" type="email" placeholder="you@college.edu"><div class="err" id="eEmail"></div>
+   <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+    <div><label>Age</label><input id="rAge" type="number" min="13" max="80" placeholder="19"><div class="err" id="eAge"></div></div>
+    <div><label>Food preference</label><select id="rPref"><option value="veg">Vegetarian</option><option value="egg">Egg-inclusive</option><option value="nonveg">Non-vegetarian</option></select></div>
+   </div>
+   <label>Main goal</label><select id="rGoal"><option value="balanced">General fitness</option><option value="muscle">Build strength & muscle</option><option value="active">Stay active / cardio</option><option value="flex">Flexibility & posture</option></select>
+   <label>Password</label><input id="rPass" type="password" placeholder="Min 8 chars, with a number"><div class="err" id="ePass"></div>
+   <label>Confirm password</label><input id="rPass2" type="password"><div class="err" id="ePass2"></div>
+   <button class="btn btn-p" style="width:100%;margin-top:20px;justify-content:center" type="submit">Create account</button>
+   <div class="alert" id="regAlert"></div>
+  </form>
+  <p style="text-align:center;margin-top:16px;color:var(--muted);font-size:.9rem">Already registered? <a onclick="go('login')" style="cursor:pointer">Log in</a></p>
+ </div>
+</div></div>
+
+<!-- LOGIN -->
+<div class="page" id="page-login"><div class="wrap">
+ <div class="card form">
+  <div class="eyebrow">Welcome back</div><h2>Log in</h2>
+  <form id="loginForm" novalidate>
+   <label>Email</label><input id="lEmail" type="email"><div class="err" id="elEmail"></div>
+   <label>Password</label><input id="lPass" type="password"><div class="err" id="elPass"></div>
+   <button class="btn btn-p" id="loginBtn" style="width:100%;margin-top:20px;justify-content:center" type="submit">Log in</button>
+   <div class="alert" id="loginAlert"></div>
+  </form>
+  <p style="text-align:center;margin-top:16px;color:var(--muted);font-size:.9rem">New here? <a onclick="go('register')" style="cursor:pointer">Create an account</a></p>
+ </div>
+</div></div>
+
+<!-- DASHBOARD -->
+<div class="page" id="page-dashboard">
+ <div class="ph"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / Dashboard</div><h1 id="dHello">Dashboard</h1><p>Your week at a glance.</p></div></div>
+ <section><div class="wrap">
+  <div class="grid g4" id="kpis"></div>
+  <div class="card wellness-card" style="margin-top:20px">
+   <div class="wellness-top">
+    <div><span class="eyebrow">A LITTLE EVERY DAY</span><h3 style="margin-top:5px">Daily Student Wellness Check-in</h3><p class="wellness-intro">Build steady routines at your own pace. No streak pressure — every small step counts.</p></div>
+    <span class="wellness-count" id="habitCount">0 / 4</span>
+   </div>
+   <div class="bar wellness-bar"><i id="habitBar" style="width:0%"></i></div>
+   <div id="habitCheckin" class="habit-list"></div>
+   <p class="wellness-foot">Your check-in is saved in this browser on this device.</p>
+  </div>
+  <div class="grid g2" style="margin-top:20px">
+   <div class="card"><h3>Activity — last 14 days (minutes)</h3><canvas id="dChart" height="200"></canvas></div>
+   <div class="card"><h3>Upcoming sessions</h3><div class="list" id="dUpcoming" style="margin-top:12px"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:20px">
+   <div class="card"><h3>Recently completed</h3><div class="list" id="dRecent" style="margin-top:12px"></div></div>
+   <div class="card"><h3>Saved meals</h3><div class="list" id="dMeals" style="margin-top:12px"></div></div>
+  </div>
+ </div></section>
+</div>
+
+<!-- EXERCISE LIBRARY -->
+<div class="page" id="page-exercises">
+ <div class="ph"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / Exercise Library</div><h1>Exercise Library</h1><p>Guided exercises with steps, breathing cues, common mistakes and safety tips. Click any card for full details.</p></div></div>
+ <section style="padding-top:10px"><div class="wrap">
+  <div class="toolbar">
+   <input id="exSearch" placeholder="Search by name, muscle or equipment…">
+   <select id="exLevel"><option value="">All levels</option><option>beginner</option><option>intermediate</option><option>advanced</option></select>
+   <select id="exEquip"><option value="">Any equipment</option><option value="none">No equipment</option><option value="dumbbell">Dumbbells</option><option value="band">Resistance band</option><option value="machine">Gym machine</option><option value="barbell">Barbell</option></select>
+  </div>
+  <div class="chips" id="exChips"></div>
+  <p id="exCount" style="color:var(--muted);margin:18px 0 10px;font-size:.9rem"></p>
+  <div class="grid g3" id="exGrid"></div>
+ </div></section>
+</div>
+
+<!-- CARDIO -->
+<div class="page" id="page-cardio"></div>
+<div class="page" id="page-strength"></div>
+<div class="page" id="page-bulking"></div>
+<div class="page" id="page-mobility"></div>
+
+<!-- BODY PART -->
+<div class="page" id="page-bodypart">
+ <div class="ph"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / Workouts / Body-Part Workouts</div><h1>Body-Part Workouts</h1><p>Pick a muscle group to see suitable exercises and a sample session.</p></div></div>
+ <section><div class="wrap"><div class="chips" id="bpChips"></div><div id="bpOut" style="margin-top:26px"></div></div></section>
+</div>
+
+<!-- DIET -->
+<div class="page" id="page-diet">
+ <div class="ph"><div class="wrap"><div class="crumb no-print"><a onclick="go('home')">Home</a> / Diet & Nutrition / Indian Diet Plans</div><h1>Indian Diet Planner</h1><p>Sample day plans built from familiar, affordable Indian foods. Portions are flexible examples — your needs depend on age, activity, health and appetite.</p></div></div>
+ <section><div class="wrap">
+  <div class="card no-print">
+   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+    <div><label style="margin-top:0">Food preference</label><div class="chips" id="dpPref"></div></div>
+    <div><label style="margin-top:0">Plan style</label><select id="dpGoal"></select></div>
+    <div><label style="margin-top:0">Regional leaning</label><select id="dpRegion"><option value="any">Mixed India</option><option value="south">South Indian</option><option value="north">North Indian</option></select></div>
+   </div>
+   <div class="row" style="margin-top:16px"><button class="btn btn-p" onclick="genPlan()">Generate day plan</button><button class="btn btn-g" onclick="genWeek()">Build 7-day schedule</button><button class="btn btn-o" onclick="window.print()">🖨 Print summary</button></div>
+  </div>
+  <div id="dpInfo" style="margin-top:22px"></div>
+  <div id="dpOut" class="list" style="margin-top:16px"></div>
+  <div id="dpWeek" style="margin-top:30px"></div>
+  <h2 class="sec" style="margin-top:50px">The Indian plate — food groups</h2>
+  <p class="sub">The ICMR–NIN 2024 guidelines recommend variety across food groups rather than relying on any single food or supplement. These are general examples, not an individual diet prescription.</p>
+  <div class="grid g4" id="foodGroups"></div>
+  <div class="grid g2" style="margin-top:20px">
+   <div class="card"><h3>💧 Hydration</h3><p>Drink water regularly through the day, and more when it's hot or you've exercised. Plain water, buttermilk (chaas), lemon water without too much sugar, and coconut water are good everyday options. Limit sugary soft drinks and energy drinks.</p></div>
+   <div class="card"><h3>🍪 Healthy snack ideas</h3><p>Roasted chana, peanut chikki (small piece), sprouts chaat, fruit, a handful of nuts, sundal, makhana, curd with fruit, boiled egg, buttermilk, banana with peanuts.</p></div>
+  </div>
+  <div class="note"><b>Educational only.</b> These are general meal ideas, not personalised medical nutrition advice. Avoid crash diets, skipping meals, fat burners or unnecessary supplements. If you have a health condition, talk to a doctor or registered dietitian.</div>
+ </div></section>
+</div>
+
+<!-- FOOD LIBRARY -->
+<div class="page" id="page-foods">
+ <div class="ph"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / Diet & Nutrition / Healthy Food Library</div><h1>Healthy Food Library</h1><p>A clean reference to everyday ingredients, their roles and example portions. Browse grains, pulses, vegetables, fruits, dairy, nuts, seeds and protein foods. Save favourites with ♥.</p></div></div>
+ <section style="padding-top:10px"><div class="wrap">
+  <div class="toolbar"><input id="fSearch" placeholder="Search foods…"><select id="fCat"><option value="">All categories</option></select></div>
+  <div class="chips" id="fChips"></div>
+  <div class="grid g4" id="fGrid" style="margin-top:22px"></div>
+  <div class="note info">Nutrient values shown are from the <a href="https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf" target="_blank" rel="noopener">ICMR–NIN Indian Food Composition Tables (2017)</a>. Values are approximate and vary by variety, cooking method and portion size. Each card clearly states whether values refer to raw/dry or cooked portions. Example servings are not limits or personalised advice; needs vary with age, growth, activity and health.</div>
+ </div></section>
+</div>
+
+<!-- SUPPLEMENTS: separate educational reference -->
+<div class="page" id="page-supplements">
+ <div class="ph"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / Diet & Nutrition / Supplements</div><h1>Supplements Guide</h1><p>A separate, evidence-aware reference explaining what common supplements are intended for, what they can and cannot do, and important safety points.</p></div></div>
+ <section><div class="wrap">
+  <div class="note"><b>Important for students and teenagers:</b> This page is educational, not a recommendation to take supplements. Do not start protein powders, creatine, pre-workouts, vitamins or other products on your own. Ask a parent or guardian and a doctor or registered dietitian first, especially while still growing. Never use bodybuilding, weight-loss or performance products bought from unverified sellers.</div>
+  <div class="toolbar"><input id="sSearch" placeholder="Search supplements or their purpose…"><select id="sCat"><option value="">All types</option><option>Protein products</option><option>Vitamins & minerals</option><option>Sports products</option><option>Products to avoid</option></select></div>
+  <div class="grid g3" id="suppGrid"></div>
+  <div class="card" style="margin-top:24px"><h2 class="sec">Food first</h2><p>For most students, regular meals, enough variety, sleep, hydration and appropriate activity are the foundation. Everyday foods such as dal, chana, milk or curd, eggs, fish, chicken, soy, nuts, vegetables and fruit can provide many nutrients. A supplement cannot replace a varied diet or treat a medical condition by itself.</p></div>
+  <div class="note info"><b>How to make a safe decision:</b> If a health professional suspects a deficiency or identifies a specific need, they can decide whether a supplement is appropriate and explain the product, duration and monitoring. Avoid products promising rapid muscle gain, rapid fat loss, “detox”, or guaranteed performance.</div>
+  <p style="color:var(--muted);font-size:.82rem;margin-top:16px">This guide intentionally does not provide doses, brands, purchase links or instructions for using performance supplements. Product quality and individual needs vary.</p>
+ </div></section>
+</div>
+
+<!-- PLANNER -->
+<div class="page" id="page-planner">
+ <div class="ph"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / Planner</div><h1>Weekly Workout Planner</h1><p>Assign exercises to days, mark them done, edit or delete. Leave at least one or two recovery days.</p></div></div>
+ <section><div class="wrap">
+  <div class="card">
+   <div class="plan-form" id="planForm">
+    <div><label style="margin-top:0">Exercise</label><select id="pEx"></select></div>
+    <div><label style="margin-top:0">Day</label><select id="pDay"></select></div>
+    <div><label style="margin-top:0">Sets</label><input id="pSets" type="number" value="3" min="1" max="10"></div>
+    <div><label style="margin-top:0">Reps / time</label><input id="pReps" value="10 reps"></div>
+    <button type="button" class="btn btn-p" onclick="addPlan()">Add</button>
+   </div>
+   <div class="row" style="margin-top:16px"><span style="color:var(--muted);font-size:.88rem">Load a sample week:</span>
+    <button type="button" class="btn btn-g btn-s" onclick="loadTemplate('full')">Full body</button>
+    <button type="button" class="btn btn-g btn-s" onclick="loadTemplate('cardio')">Cardio</button>
+    <button type="button" class="btn btn-g btn-s" onclick="loadTemplate('muscle')">Muscle building (PPL)</button>
+    <button type="button" class="btn btn-g btn-s" onclick="loadTemplate('mobility')">Mobility</button>
+    <button type="button" class="btn btn-g btn-s" onclick="loadTemplate('dorm')">Dorm room</button>
+    <button type="button" class="btn btn-d btn-s" onclick="clearPlan()">Clear week</button>
+   </div>
+   <div class="err" id="pWarn" style="color:var(--warn);margin-top:10px"></div>
+  </div>
+  <div class="row" style="margin:20px 0 12px;justify-content:space-between"><h3 id="pSummary"></h3><div class="bar" style="width:220px"><i id="pBar" style="width:0"></i></div></div>
+  <div class="week" id="week"></div>
+ </div></section>
+</div>
+
+<!-- BMI -->
+<div class="page" id="page-bmi">
+ <div class="ph"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / Progress / BMI & Fitness Info</div><h1>BMI & Fitness Information</h1><p>A simple screening number — useful, but limited.</p></div></div>
+ <section><div class="wrap grid g2">
+  <div class="card">
+   <h3>BMI calculator</h3>
+   <label>Height (cm)</label><input id="bH" type="number" placeholder="170">
+   <label>Weight (kg)</label><input id="bW" type="number" placeholder="62">
+   <label>Age</label><input id="bA" type="number" placeholder="19">
+   <button class="btn btn-p" style="margin-top:16px" onclick="calcBMI()">Calculate</button>
+   <div id="bOut" style="margin-top:18px"></div>
+  </div>
+  <div class="card">
+   <h3>What BMI can and can't tell you</h3>
+   <p style="margin-top:8px">BMI = weight (kg) ÷ height (m)². It's a quick population screening tool. It doesn't measure body fat, muscle, bone density or fitness — a muscular student can have a "high" BMI while being healthy.</p>
+   <p style="margin-top:10px">For Asian Indian adults, health bodies in India use lower cut-offs than the WHO global ones (overweight from 23, obesity from 25), because health risks can start at lower BMI.</p>
+   <p style="margin-top:10px"><b style="color:var(--warn)">Under 18?</b> Adult categories don't apply. Teenagers need BMI-for-age charts and a doctor's interpretation.</p>
+   <p style="margin-top:10px">Better progress markers: energy levels, sleep, strength gains, how far you can walk or run, consistency, and how you feel.</p>
+  </div>
+ </div></section>
+</div>
+
+<!-- PROGRESS -->
+<div class="page" id="page-progress">
+ <div class="ph"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / Progress Tracker</div><h1>Progress Tracker</h1><p>Log any session. Every bit of movement counts.</p></div></div>
+ <section><div class="wrap grid g2">
+  <div class="card">
+   <h3>Log a session</h3>
+   <label>Date</label><input id="gDate" type="date">
+   <label>Activity</label><input id="gAct" placeholder="e.g. Full body circuit, 30-min walk">
+   <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+    <div><label>Duration (min)</label><input id="gMin" type="number" min="1" placeholder="30"></div>
+    <div><label>Status</label><select id="gStat"><option value="completed">Completed</option><option value="partial">Partly done</option><option value="skipped">Skipped</option></select></div>
+   </div>
+   <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+    <div><label>Weight (kg, optional)</label><input id="gW" type="number" step="0.1"></div>
+    <div><label>Energy (1–5, optional)</label><input id="gE" type="number" min="1" max="5"></div>
+   </div>
+   <label>Notes</label><textarea id="gNote" rows="2" placeholder="How did it feel?"></textarea>
+   <button class="btn btn-p" style="margin-top:16px" onclick="addLog()">Save session</button>
+  </div>
+  <div class="card"><h3>Minutes per week</h3><canvas id="pChart" height="220"></canvas><h3 style="margin-top:22px">Weight trend (optional)</h3><canvas id="wChart" height="160"></canvas></div>
+ </div>
+ <div class="wrap" style="margin-top:20px"><div class="card"><h3>Session history</h3><div class="list" id="logList" style="margin-top:12px"></div></div></div>
+ </section>
+</div>
+
+<!-- PROFILE -->
+<div class="page" id="page-profile">
+ <div class="ph"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / Profile & Settings</div><h1>Profile & Settings</h1></div></div>
+ <section><div class="wrap grid g2">
+  <div class="card">
+   <h3>Your details</h3>
+   <label>Name</label><input id="prName">
+   <label>Age</label><input id="prAge" type="number">
+   <label>Food preference</label><select id="prPref"><option value="veg">Vegetarian</option><option value="egg">Egg-inclusive</option><option value="nonveg">Non-vegetarian</option></select>
+   <label>Goal</label><select id="prGoal"><option value="balanced">General fitness</option><option value="muscle">Build strength & muscle</option><option value="active">Stay active / cardio</option><option value="flex">Flexibility & posture</option></select>
+   <label>Weekly workout target (sessions)</label><input id="prTarget" type="number" min="1" max="7">
+   <button class="btn btn-p" style="margin-top:16px" onclick="saveProfile()">Save changes</button>
+  </div>
+  <div class="card">
+   <h3>Favourites</h3><div id="prFavs" class="list" style="margin-top:12px"></div>
+   <h3 style="margin-top:24px">Data</h3>
+   <p>Everything is stored in this browser's localStorage under your account.</p>
+   <div class="row" style="margin-top:12px"><button class="btn btn-g" onclick="exportData()">Export my data (JSON)</button><button class="btn btn-d" onclick="resetData()">Reset my data</button><button class="btn btn-o" onclick="logout()">Log out</button></div>
+  </div>
+ </div></section>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+ <div class="ph"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / About</div><h1>About Student Fitness Hub</h1><p>A first-year college web development project.</p></div></div>
+ <section><div class="wrap split">
+  <div>
+   <h2 class="sec">Why we built it</h2>
+   <p class="sub">Most fitness sites assume a gym membership and a Western diet. We wanted something for Indian students: hostel-room workouts, mess-friendly meals, and honest, safe guidance.</p>
+   <h3>How it works (tech)</h3>
+   <ul style="color:var(--muted);margin:10px 0 0 20px">
+    <li>Modular frontend with semantic HTML, external CSS (<code>assets/css/style.css</code>), vanilla JavaScript (<code>assets/js/script.js</code>), and a lightweight PHP entry point (<code>index.php</code>).</li>
+    <li>"Pages" are 19 section containers shown one at a time by <code>go()</code>; the URL hash (<code>#planner</code>) keeps links shareable.</li>
+    <li>Data (accounts, plans, logs, daily habits, favourites) is saved in browser <b>localStorage</b> — this is client-side demo storage, <b>not</b> a server database.</li>
+    <li>Charts use Chart.js (CDN) with a non-destructive offline fallback. Food cards use local assets; exercise demos use Free Exercise DB / Unsplash with text fallbacks.</li>
+    <li>J.A.R.V.I.S. AI is embedded via an external cloud dock launcher (requires internet connectivity).</li>
+   </ul>
+   <h3 style="margin-top:20px">Sources</h3>
+   <ul style="color:var(--muted);margin:10px 0 0 20px"><li>ICMR–NIN, Dietary Guidelines for Indians (2024)</li><li>ICMR–NIN, Indian Food Composition Tables (2017)</li><li>WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)</li></ul>
+  </div>
+  <div class="rounded-img"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1200&q=80" alt="Students working out together in a gym" onerror="fb(this,'Train together')"></div>
+ </div></section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+ <div class="ph"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / Contact & Feedback</div><h1>Contact & Feedback</h1><p>Found a bug or have an idea? Tell us.</p></div></div>
+ <section><div class="wrap grid g2">
+  <div class="card">
+   <label style="margin-top:0">Name</label><input id="cName"><div class="err" id="ecName"></div>
+   <label>Email</label><input id="cEmail" type="email"><div class="err" id="ecEmail"></div>
+   <label>Type</label><select id="cType"><option>Feedback</option><option>Bug report</option><option>Feature idea</option><option>Question</option></select>
+   <label>Message</label><textarea id="cMsg" rows="5"></textarea><div class="err" id="ecMsg"></div>
+   <button class="btn btn-p" style="margin-top:16px" id="cBtn" onclick="sendFeedback()">Send</button>
+  </div>
+  <div class="card"><h3>Your previous messages</h3><div class="list" id="fbList" style="margin-top:12px"></div></div>
+ </div></section>
+</div>
+
+</main>
+
+<footer><div class="wrap">
+ <div class="fgrid">
+  <div><div class="logo footer-logo" onclick="go('home')" role="button" tabindex="0" aria-label="Student Fitness Hub home"><img class="brand-mark" src="assets/images/brand_logo.png" alt="Student Fitness Hub symbol"><span class="brand-name">Student Fitness Hub</span></div><p style="margin-top:12px">General fitness and nutrition education for students. Not medical advice — stop any exercise that causes pain and consult a professional for health concerns.</p></div>
+  <div><h4>Workouts</h4><a onclick="go('exercises')">Exercise Library</a><a onclick="go('cardio')">Cardio</a><a onclick="go('strength')">Strength</a><a onclick="go('bulking')">Muscle Building</a><a onclick="go('mobility')">Mobility</a></div>
+  <div><h4>Nutrition</h4><a onclick="go('diet')">Indian Diet Plans</a><a onclick="go('foods')">Food Library</a><a onclick="go('supplements')">Supplements Guide</a><a onclick="go('bmi')">BMI Info</a></div>
+  <div><h4>More</h4><a onclick="go('planner')">Planner</a><a onclick="go('progress')">Progress</a><a onclick="go('about')">About</a><a onclick="go('contact')">Contact</a></div>
+ </div>
+ <p style="margin-top:24px;text-align:center">Exercise demonstrations: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">Free Exercise DB (public domain)</a> · Food photos: Wikimedia Commons (individual file credits shown on each food card)</p>
+ <p style="margin-top:12px;text-align:center">© 2026 Student Fitness Hub · College web project</p>
+</div></footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="mbox" id="mbox"></div></div>
+<div id="toast"></div>
+
+
+<script src="assets/js/script.js"></script>
+<script src="jarvis-embed/jarvis-embed.js"></script>
+</body>
+</html>

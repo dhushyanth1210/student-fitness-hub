@@ -1,0 +1,436 @@
+/* ==========================================================================
+   JARVIS CYBERNETIC EMBED - PREMIUM REFINED INTERFACE
+   Direct integration for https://mindful-sidekick.lovable.app/
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@600;700&display=swap');
+
+:root {
+  --jarvis-holo-cyan: #00f0ff;
+  --jarvis-holo-teal: #06b6d4;
+  --jarvis-holo-blue: #0284c7;
+  --jarvis-dock-bg: rgba(7, 14, 24, 0.96);
+  --jarvis-dock-border: rgba(0, 240, 255, 0.28);
+  --jarvis-header-bg: rgba(10, 20, 34, 0.98);
+  --jarvis-font-head: 'Orbitron', monospace;
+  --jarvis-font-mono: 'Rajdhani', sans-serif;
+  --jarvis-glow-subtle: 0 0 20px rgba(0, 240, 255, 0.28);
+}
+
+/* ==========================================================================
+   MINIMALIST HOLOGRAPHIC LAUNCHER (CLEAN ANIMATED AI ORB)
+   Fixed bottom-right, no text labels, no duplicate badges.
+   ========================================================================== */
+.jarvis-launcher-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Compact, Elegant Animated AI Orb */
+.jarvis-orb-button {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #0e2f47 0%, #061524 75%, #020810 100%);
+  border: 1.5px solid var(--jarvis-holo-cyan);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.8), 0 0 18px rgba(0, 240, 255, 0.35);
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  padding: 0;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jarvis-orb-button:hover {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), 0 0 28px rgba(0, 240, 255, 0.6);
+  border-color: #67e8f9;
+}
+
+.jarvis-orb-button:active {
+  transform: scale(0.95);
+}
+
+/* Outer Breathing Energy Halo */
+.jarvis-orb-halo {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  pointer-events: none;
+  animation: jarvisBreathingHalo 3.5s ease-in-out infinite;
+}
+
+@keyframes jarvisBreathingHalo {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+/* Pure Geometric Animated AI Core (No letters, no text) */
+.jarvis-orb-core {
+  width: 32px;
+  height: 32px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.jarvis-ring-outer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(0, 240, 255, 0.85);
+  animation: jarvisOrbRotateClockwise 12s linear infinite;
+}
+
+.jarvis-ring-middle {
+  position: absolute;
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(103, 232, 249, 0.65);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  animation: jarvisOrbRotateCounter 6s linear infinite;
+}
+
+.jarvis-core-nucleus {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 12px var(--jarvis-holo-cyan), 0 0 20px var(--jarvis-holo-cyan);
+  animation: jarvisNucleusGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes jarvisOrbRotateClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes jarvisOrbRotateCounter {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes jarvisNucleusGlow {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.25); opacity: 1; box-shadow: 0 0 16px #67e8f9, 0 0 25px var(--jarvis-holo-cyan); }
+}
+
+/* ==========================================================================
+   PREMIUM HOLOGRAPHIC DOCK WINDOW
+   Spacious, comfortable, responsive, refined glassmorphism.
+   ========================================================================== */
+.jarvis-dock-panel {
+  position: fixed;
+  bottom: 94px;
+  right: 24px;
+  /* Comfortable spacious dimensions */
+  width: min(600px, calc(100vw - 40px));
+  height: min(800px, calc(100vh - 120px));
+  background: var(--jarvis-dock-bg);
+  border: 1px solid var(--jarvis-dock-border);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.88), var(--jarvis-glow-subtle);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 100000;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.96);
+  transform-origin: bottom right;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.28s;
+}
+
+.jarvis-dock-panel.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+/* Maximized Viewport State */
+.jarvis-dock-panel.maximized {
+  bottom: 12px;
+  right: 12px;
+  width: calc(100vw - 24px);
+  height: calc(100vh - 24px);
+  border-radius: 12px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.95), 0 0 30px rgba(0, 240, 255, 0.25);
+}
+
+/* Refined Header (Minimal, focused, no clutter) */
+.jarvis-dock-header {
+  padding: 10px 16px;
+  background: var(--jarvis-header-bg);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+  height: 48px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.jarvis-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.jarvis-header-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.jarvis-header-title {
+  font-family: var(--jarvis-font-head);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f1f5f9;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+}
+
+/* Clean Essential Window Controls */
+.jarvis-dock-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jarvis-dock-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #94a3b8;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+  outline: none;
+  padding: 0;
+}
+
+.jarvis-dock-btn:hover {
+  background: rgba(0, 240, 255, 0.12);
+  border-color: rgba(0, 240, 255, 0.25);
+  color: var(--jarvis-holo-cyan);
+}
+
+.jarvis-dock-btn:active {
+  transform: scale(0.92);
+}
+
+.jarvis-dock-btn.close-btn:hover {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
+/* Live Iframe Wrapper (Prevents inner double scrollbars and clipped edges) */
+.jarvis-iframe-wrapper {
+  flex: 1;
+  position: relative;
+  background: #020611;
+  display: flex;
+  width: 100%;
+  height: calc(100% - 48px);
+  overflow: hidden;
+}
+
+.jarvis-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #070d18;
+  display: block;
+}
+
+/* Smooth Minimalist Loader */
+.jarvis-holo-loader {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 13, 24, 0.96);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  z-index: 5;
+  transition: opacity 0.35s ease, visibility 0.35s;
+  pointer-events: none;
+}
+
+.jarvis-holo-loader.loaded {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.jarvis-loader-spinner {
+  width: 44px;
+  height: 44px;
+  border: 2px solid rgba(0, 240, 255, 0.15);
+  border-top-color: var(--jarvis-holo-cyan);
+  border-right-color: var(--jarvis-holo-cyan);
+  border-radius: 50%;
+  animation: jarvisLoaderSpin 0.9s cubic-bezier(0.6, 0.05, 0.4, 1) infinite;
+}
+
+@keyframes jarvisLoaderSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.jarvis-loader-text {
+  font-family: var(--jarvis-font-head);
+  font-size: 0.72rem;
+  color: var(--jarvis-holo-cyan);
+  letter-spacing: 0.18em;
+  opacity: 0.85;
+}
+
+/* Fallback Controls when load is slow or gated */
+.jarvis-holo-loader.has-fallback {
+  pointer-events: auto;
+}
+
+.jarvis-fallback-actions {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  animation: jarvisFadeIn 0.3s ease;
+}
+
+@keyframes jarvisFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.jarvis-fallback-msg {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.jarvis-fallback-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.jarvis-fb-btn {
+  font-family: var(--jarvis-font-head);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.jarvis-fb-btn.retry-fb {
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  color: var(--jarvis-holo-cyan);
+}
+
+.jarvis-fb-btn.retry-fb:hover {
+  background: rgba(0, 240, 255, 0.25);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+.jarvis-fb-btn.tab-fb {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #6ee7b7;
+}
+
+.jarvis-fb-btn.tab-fb:hover {
+  background: rgba(16, 185, 129, 0.3);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MOBILE & TABLET OPTIMIZATIONS)
+   Full-screen sheet on mobile with comfortable touch targets.
+   ========================================================================== */
+@media (max-width: 640px) {
+  .jarvis-launcher-container {
+    bottom: 14px;
+    right: 14px;
+  }
+
+  .jarvis-orb-button {
+    width: 48px;
+    height: 48px;
+    opacity: 0.92;
+  }
+
+  .jarvis-dock-panel {
+    bottom: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100vh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    border: none !important;
+    transform: translateY(100%) !important;
+  }
+
+  .jarvis-dock-panel.open {
+    transform: translateY(0) !important;
+  }
+
+  /* Maximize button is redundant on full-screen mobile */
+  #jarvis-btn-maximize {
+    display: none;
+  }
+
+  .jarvis-dock-header {
+    height: 52px;
+    padding: 10px 14px;
+  }
+
+  .jarvis-iframe-wrapper {
+    height: calc(100% - 52px);
+  }
+}
